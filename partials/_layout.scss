@@ -14,208 +14,511 @@
     fill: currentColor;
 }
 
+.so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+$freia: cubic-bezier(0.16, 1, 0.3, 1);
+
 // ------- Botões -------
 .botao {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 10px 20px;
-    font-weight: 700;
+    gap: 12px;
+    min-height: 54px;
+    padding: 12px 24px;
+    font-size: 1.1875rem;
+    font-weight: 800;
     line-height: 1.2;
     text-decoration: none;
-    border-radius: 4px;
-    transition: background-color 0.15s ease-out;
+    border-radius: 6px;
+    background: $azul;
+    color: $branco;
+    transition: background-color 0.15s ease, transform 0.15s ease-out;
+
+    .icone {
+        transition: transform 0.25s $freia;
+    }
 
     &:active {
-        transform: translateY(1px);
+        transform: scale(0.97);
     }
+}
+
+.botao-grande {
+    min-height: 68px;
+    padding-inline: 32px;
+    font-size: 1.5rem;
 }
 
 .botao-verde {
-    min-height: 56px;
-    padding-inline: 26px;
-    font-size: 1.25rem;
     background: $verde;
     color: $azul-escuro;
+}
 
-    &:hover {
+.botao-branco {
+    background: $branco;
+    color: $azul-escuro;
+}
+
+@media (hover: hover) {
+    .botao:hover {
+        background: $azul-escuro;
+
+        .icone {
+            transform: scale(1.2) rotate(-10deg);
+        }
+    }
+
+    .botao-verde:hover {
         background: $branco;
+    }
+
+    .botao-branco:hover {
+        background: $verde;
     }
 }
 
-.botao-azul {
-    background: $azul;
-    color: $branco;
+// ------- Asfalto (hero e viagem) -------
+.asfalto {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--pista);
+    background: $asfalto;
+    overflow: hidden;
 
-    &:hover {
-        background: $azul-escuro;
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: -240px;
+        top: 62%;
+        height: 8px;
+        background: repeating-linear-gradient(90deg, $branco 0 120px, transparent 120px 240px);
+        transform: translateX(var(--anda, 0));
     }
 }
 
 // ------- Hero -------
 .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    min-height: min(720px, calc(100svh - 96px));
-    background: $azul;
-    color: $branco;
+    --pista: clamp(110px, 19svh, 180px);
+    position: relative;
+    height: calc(100svh - 96px);
+    min-height: 600px;
+    max-height: 980px;
+    overflow: hidden;
+    background: $verde;
+    color: $azul-escuro;
+
+    .asfalto::after {
+        animation: pista 1.6s $freia;
+    }
 }
 
 .hero-texto {
-    align-self: center;
-    // alinha com a borda esquerda do .container (1240px)
-    padding: 56px 40px 56px max(24px, calc(110% - 596px));
+    position: relative;
+    padding-top: clamp(20px, 4.5svh, 48px);
 
     h1 {
-        font-size: clamp(2.5rem, 1.3rem + 3.3vw, 4.25rem);
+        font-size: min(9.6vw, 17svh, 9.5rem);
         font-weight: 900;
-        line-height: 1.04;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+
+        span {
+            display: block;
+            white-space: nowrap;
+        }
+    }
+
+    .puxado {
+        animation: puxado 1.6s $freia backwards;
     }
 
     p {
-        max-width: 26ch;
-        margin: 24px 0 36px;
-        font-size: 1.375rem;
-        line-height: 1.4;
+        max-width: 20ch;
+        margin: clamp(16px, 3svh, 32px) 0 clamp(18px, 3svh, 32px);
+        font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+        font-weight: 700;
+        line-height: 1.25;
     }
 }
 
-.hero-foto {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    object-fit: cover;
-    object-position: 50% 68%;
+.hero-caminhao {
+    position: absolute;
+    right: max(1vw, calc(50% - 680px));
+    bottom: calc(var(--pista) * 0.22);
+    width: min(56vw, 78svh, 860px);
+    will-change: transform;
+}
+
+.hero-freada {
+    position: relative;
+    transform-origin: 62% 92%;
+    animation: chega 1.6s $freia backwards, freada 1.3s 0.55s ease-in-out;
+
+    img {
+        width: 100%;
+        filter: drop-shadow(0 14px 10px rgba(0, 0, 0, 0.35));
+    }
+}
+
+.farol {
+    position: absolute;
+    width: 22%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 8%, rgba(255, 246, 190, 0.85) 18%, rgba(255, 240, 150, 0) 68%);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: farol 0.9s 1.65s ease-out;
+}
+
+.farol-esq {
+    left: 65.5%;
+    top: 58.5%;
+}
+
+.farol-dir {
+    left: 97%;
+    top: 54%;
+    width: 15%;
+}
+
+@keyframes chega {
+    from {
+        transform: translateX(-130vw);
+    }
+}
+
+@keyframes puxado {
+    from {
+        transform: translateX(-110vw);
+    }
+}
+
+@keyframes freada {
+    0%, 100% { rotate: 0deg; }
+    35% { rotate: 2.4deg; }
+    65% { rotate: -1deg; }
+    85% { rotate: 0.4deg; }
+}
+
+@keyframes farol {
+    0%, 32%, 62%, 100% { opacity: 0; }
+    12%, 46% { opacity: 1; }
+}
+
+@keyframes pista {
+    from { transform: translateX(0); }
+    to { transform: translateX(-240px); }
 }
 
 // Faixa refletiva, igual à da lateral da carroceria
 .faixa {
-    height: 16px;
-    background: repeating-linear-gradient(90deg, $vermelho 0 72px, $prata 72px 120px);
-    animation: faixa 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    z-index: 1;
+    height: 20px;
+    overflow: hidden;
+    background: $prata;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0 -120px 0 -120px;
+        background: repeating-linear-gradient(90deg, $vermelho 0 72px, $prata 72px 120px);
+        animation: faixa 2.4s linear infinite;
+    }
 }
 
 @keyframes faixa {
-    from {
-        clip-path: inset(0 100% 0 0);
-    }
-
     to {
-        clip-path: inset(0);
+        transform: translateX(120px);
     }
 }
 
-// ------- Serviços -------
-.servicos {
-    padding-block: 88px 104px;
-
-    h2 {
-        margin-bottom: 36px;
-    }
+// ------- Viagem: a rolagem dirige o caminhão -------
+.viagem {
+    height: 480vh;
+    background: $azul;
 }
 
-.servicos-grade {
+.palco {
+    --pista: clamp(110px, 18svh, 170px);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    color: $branco;
+}
+
+.palavras {
+    position: absolute;
+    inset: calc(80px + 3.5svh) 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 40px 56px;
+    font-size: min(9.8vw, 17svh, 9.75rem);
+    white-space: nowrap;
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+}
 
-    > :last-child {
-        align-self: end;
+.leva {
+    grid-area: 1 / 1;
+}
+
+.palavra {
+    grid-area: 2 / 1;
+    color: $verde;
+    clip-path: inset(-10% 0 110% 0);
+    transform: translateY(40%);
+    transition: clip-path 0.45s $freia, transform 0.45s $freia;
+
+    &.ativa {
+        clip-path: inset(-10% 0 -20% 0);
+        transform: none;
+    }
+
+    &.passou {
+        clip-path: inset(110% 0 -20% 0);
+        transform: translateY(-40%);
     }
 }
 
-.servico {
-    display: grid;
-    grid-template-columns: clamp(200px, 21vw, 300px) minmax(0, 1fr);
-    align-self: start;
-    align-items: center;
-    gap: 28px;
-
-    img {
-        width: 100%;
-        aspect-ratio: 1;
-        object-fit: cover;
-    }
-
-    p {
-        margin: 10px 0 20px;
-        color: $texto-suave;
-    }
+.morros {
+    position: absolute;
+    left: 0;
+    bottom: calc(var(--pista) - 1px);
+    width: 200%;
+    min-width: 2400px;
+    will-change: transform;
 }
 
-.servico-destaque {
-    grid-row: span 2;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-
-    img {
-        aspect-ratio: 10 / 9;
-        object-position: 50% 50%;
-    }
-
-    h3 {
-        font-size: 2rem;
-    }
+.morros-longe {
+    height: 34svh;
+    fill: #0a438c;
 }
 
-// ------- Sobre -------
-.sobre {
-    padding-block: 88px;
-    background: $claro;
-}
-
-.sobre-grade {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 48px 96px;
-}
-
-.sobre-texto {
-    max-width: 58ch;
-
-    h2 {
-        margin-bottom: 24px;
-    }
-
-    p + p {
-        margin-top: 16px;
-    }
-
-    p:first-of-type {
-        font-size: 1.5rem;
-        line-height: 1.35;
-        font-weight: 600;
-    }
+.morros-perto {
+    height: 19svh;
+    fill: $azul-escuro;
 }
 
 // Placa de estrada
 .placa {
-    width: 400px;
-    max-width: 100%;
-    padding: 28px 32px 24px;
+    position: absolute;
+    left: 0;
+    bottom: calc(var(--pista) + clamp(110px, 17svh, 170px));
+    padding: 14px 22px 10px;
+    font-size: clamp(1.25rem, 2.2vw, 2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
     background: $verde-placa;
-    color: $branco;
-    border-radius: 14px;
-    box-shadow: inset 0 0 0 6px $verde-placa, inset 0 0 0 9px $branco;
-    font-weight: 700;
+    border: 3px solid $branco;
+    outline: 5px solid $verde-placa;
+    border-radius: 8px;
+    will-change: transform;
 
-    h3 {
-        padding-bottom: 14px;
-        margin-bottom: 14px;
-        font-size: 2.125rem;
-        border-bottom: 3px solid $branco;
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        top: calc(100% + 8px);
+        width: 8px;
+        height: 24svh;
+        background: #8a99ab;
     }
 
-    li {
-        font-size: 1.5rem;
-        line-height: 1.45;
+    &::before {
+        left: 18%;
+    }
+
+    &::after {
+        right: 18%;
+    }
+}
+
+.caminhao-svg {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--pista) * 0.36);
+    width: min(94vw, 92svh, 900px);
+    transform: translateX(-50%);
+    overflow: visible;
+}
+
+.corda {
+    stroke-dasharray: 1;
+}
+
+// ------- Serviços -------
+.servicos {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.servico {
+    position: relative;
+    overflow: hidden;
+
+    h3 {
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        font-weight: 900;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
     }
 
     p {
-        margin-top: 6px;
-        font-size: 1.125rem;
+        max-width: 28ch;
+        margin: 18px 0 28px;
+        font-size: 1.3125rem;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+}
+
+.servico-strada {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    min-height: min(820px, 92vh);
+    background: $vermelho;
+    color: $branco;
+
+    h3 {
+        max-width: 5ch;
+        font-size: clamp(3.75rem, 11vw, 10rem);
+    }
+
+    // a foto é cortada na direita e embaixo, então encosta nas duas bordas
+    img {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        height: 94%;
+        max-width: 58vw;
+        object-fit: contain;
+        object-position: 100% 100%;
+    }
+}
+
+.servico-caminhao {
+    display: grid;
+    align-items: end;
+    min-height: 680px;
+    color: $branco;
+
+    img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 60%;
+        transition: transform 0.8s $freia;
+    }
+
+    > div {
+        position: relative;
+        margin: 0;
+        padding: 32px clamp(24px, 4vw, 56px) 36px;
+        background: $azul;
+    }
+
+    p {
+        margin: 12px 0 22px;
+    }
+
+    .botao {
+        background: $verde;
+        color: $azul-escuro;
+    }
+}
+
+.servico-bombonas {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 56px clamp(24px, 4vw, 56px) 0;
+    background: $claro;
+
+    img {
+        width: min(100%, 380px);
+        margin-inline: auto;
+    }
+}
+
+@media (hover: hover) {
+    .servico-caminhao:hover img {
+        transform: scale(1.05);
+    }
+
+    .servico-caminhao .botao:hover {
+        background: $branco;
+    }
+}
+
+// Entradas: só escondem quando há JavaScript para mostrar depois
+.js {
+    .entra-direita {
+        transform: translateX(105%);
+        transition: transform 1.2s $freia;
+    }
+
+    .cai {
+        transform: translateY(-160%);
+    }
+
+    .sobe {
+        transform: translateY(115%);
+        transition: transform 0.9s $freia;
+    }
+
+    .visto {
+        transform: none;
+
+        &.cai {
+            animation: cai 0.9s linear;
+        }
+    }
+}
+
+@keyframes cai {
+    0% { transform: translateY(-160%); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+    45% { transform: none; animation-timing-function: ease-out; }
+    64% { transform: translateY(-9%); animation-timing-function: ease-in; }
+    82% { transform: none; animation-timing-function: ease-out; }
+    91% { transform: translateY(-2%); animation-timing-function: ease-in; }
+    100% { transform: none; }
+}
+
+// ------- Sobre -------
+.sobre {
+    padding-block: clamp(72px, 11vw, 144px);
+    background: $branco;
+
+    h2 {
+        font-size: clamp(3rem, 9vw, 8rem);
+        font-weight: 900;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        color: $azul;
+    }
+
+    p {
+        max-width: 46ch;
+        margin-top: 32px;
+        font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+        line-height: 1.45;
     }
 }
 
@@ -223,6 +526,7 @@
 .contato {
     background: $azul;
     color: $branco;
+    overflow: hidden;
 }
 
 .contato-grade {
@@ -230,39 +534,27 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 40px;
-    padding-block: 72px;
+    padding-block: 80px 56px;
 }
 
 .contato-telefone {
     display: block;
     width: fit-content;
-    margin: 12px 0 28px;
+    margin: 14px 0 32px;
     font-size: clamp(2.375rem, 6.6vw, 5.5rem);
     font-weight: 900;
     line-height: 1.1;
     letter-spacing: -0.03em;
     white-space: nowrap;
+    color: $verde;
     text-decoration: none;
 
     &:hover {
-        color: $verde;
+        color: $branco;
     }
 }
 
 @media (max-width: 1180px) {
-    .servicos-grade {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .servico-destaque {
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-        gap: 28px;
-
-        img {
-            aspect-ratio: 1;
-        }
-    }
-
     .contato-telefone {
         font-size: clamp(2.375rem, 6vw, 3.75rem);
     }
@@ -270,49 +562,110 @@
     .contato-grade img {
         width: 320px;
     }
-
-    .sobre-grade {
-        gap: 40px;
-    }
 }
 
 @media (max-width: 768px) {
     .hero {
-        grid-template-columns: minmax(0, 1fr);
-        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: calc(100svh - 72px);
+        max-height: none;
     }
 
     .hero-texto {
-        padding: 36px 24px 40px;
+        h1 {
+            font-size: min(17vw, 10.5svh);
+        }
+
+        h1 span {
+            white-space: normal;
+        }
+
+        // quebra em "A Barbosa / leva."
+        h1 span:first-child {
+            max-width: 4.5em;
+        }
+
+        .puxado {
+            max-width: 5.6em;
+        }
 
         p {
-            margin: 16px 0 28px;
-            font-size: 1.25rem;
+            max-width: 26ch;
         }
     }
 
-    .hero-foto {
-        height: auto;
-        aspect-ratio: 1;
+    .hero-caminhao {
+        // no fluxo: nunca cobre o botão, por menor que seja a tela
+        position: relative;
+        right: auto;
+        bottom: auto;
+        align-self: center;
+        width: min(98vw, 520px);
+        margin-top: auto;
+        padding-block: 20px calc(var(--pista) * 0.22);
+    }
+
+    .botao-grande {
+        min-height: 60px;
+        padding-inline: 26px;
+        font-size: 1.3125rem;
     }
 
     .faixa {
-        height: 12px;
-        background: repeating-linear-gradient(90deg, $vermelho 0 48px, $prata 48px 80px);
+        height: 14px;
     }
 
-    .servicos,
-    .sobre {
-        padding-block: 60px;
+    .viagem {
+        height: 420vh;
     }
 
-    .sobre-grade,
-    .contato-grade {
+    .palavras {
+        inset-block-start: 100px;
+        font-size: min(19vw, 13svh);
+        white-space: normal;
+    }
+
+    .caminhao-svg {
+        width: 96vw;
+        bottom: calc(var(--pista) * 0.5);
+    }
+
+    .placa {
+        bottom: calc(var(--pista) + 120px);
+    }
+
+    .servicos {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .servico-strada {
+        display: block;
+        min-height: 0;
+        padding-top: 56px;
+
+        img {
+            position: static;
+            width: 100%;
+            height: auto;
+            max-width: none;
+            margin-top: 28px;
+            padding-left: 24px;
+        }
+    }
+
+    .servico-caminhao {
+        min-height: 640px;
+
+        img {
+            height: 66%;
+        }
+    }
+
     .contato-grade {
-        padding-block: 56px 40px;
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 64px 0;
     }
 
     .contato-telefone {
@@ -320,14 +673,18 @@
     }
 }
 
-@media (max-width: 520px) {
-    .servico,
-    .servico-destaque {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
+@media (prefers-reduced-motion: reduce) {
+    .viagem {
+        height: auto;
     }
 
-    .servico-destaque h3 {
-        font-size: 1.625rem;
+    .palco {
+        position: relative;
+    }
+
+    .js .entra-direita,
+    .js .cai,
+    .js .sobe {
+        transform: none;
     }
 }

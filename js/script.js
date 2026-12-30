@@ -22,101 +22,57 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// O botão flutuante some quando já existe um botão de WhatsApp grande na tela
+// Monta a mensagem do WhatsApp com o que a pessoa preencheu
+const pedido = document.getElementById('orcamento');
+pedido.addEventListener('submit', () => {
+    const linhas = [
+        ['Retirada', 'retirada'],
+        ['Entrega', 'entrega'],
+        ['Carga', 'carga'],
+    ]
+        .map(([nome, id]) => [nome, document.getElementById(id).value.trim()])
+        .filter(([, valor]) => valor)
+        .map(([nome, valor]) => `${nome}: ${valor}`);
+    pedido.elements.text.value = ['Olá, quero realizar um orçamento', ...linhas].join('\n');
+});
+
+// O botão flutuante some quando já existe outra ação de orçamento na tela
 const flutuante = document.querySelector('.btn-whatsapp');
 const visiveis = new Set();
-const observador = new IntersectionObserver((itens) => {
+const observaAcoes = new IntersectionObserver((itens) => {
     itens.forEach((i) => (i.isIntersecting ? visiveis.add(i.target) : visiveis.delete(i.target)));
     flutuante.classList.toggle('escondido', visiveis.size > 0);
 });
-document.querySelectorAll('.botao').forEach((b) => observador.observe(b));
+document.querySelectorAll('.botao, .link-zap, .campo').forEach((el) => observaAcoes.observe(el));
 
-// ---------- Animações ----------
-const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const limita = (v) => Math.min(1, Math.max(0, v));
-
-// Strada, bombonas e mascote entram quando a seção aparece.
-// Observa o bloco pai, porque a imagem começa fora da tela.
-const entradas = new IntersectionObserver((itens) => {
+// Entrada das seções, uma vez só
+const observaEntrada = new IntersectionObserver((itens) => {
     itens.forEach((i) => {
         if (!i.isIntersecting) return;
-        i.target.querySelectorAll('.entra-direita, .cai, .sobe').forEach((el) => el.classList.add('visto'));
-        entradas.unobserve(i.target);
+        i.target.classList.add('visto');
+        observaEntrada.unobserve(i.target);
     });
-}, { threshold: 0.3 });
-document.querySelectorAll('.servico-strada, .servico-bombonas, .contato').forEach((el) => entradas.observe(el));
+}, { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.surge').forEach((el) => observaEntrada.observe(el));
 
-const viagem = document.querySelector('.viagem');
-const palco = viagem.querySelector('.palco');
-const palavras = [...viagem.querySelectorAll('.palavra')];
-const placas = [...viagem.querySelectorAll('.placa')];
-const cargas = [...viagem.querySelectorAll('.carga')];
-const rodas = [...viagem.querySelectorAll('.roda')];
-const corda = viagem.querySelector('.corda');
-const carroceria = viagem.querySelector('.carroceria');
-const pista = viagem.querySelector('.asfalto');
-const longe = viagem.querySelector('.morros-longe');
-const perto = viagem.querySelector('.morros-perto');
-const caminhaoHero = document.querySelector('.hero-caminhao');
-const PASSOS = palavras.length;
-
-// Tudo sai de um número só (0 a 1), então voltar a página desfaz a viagem
-function desenha(p) {
-    const passo = p * PASSOS;
-    const atual = Math.min(PASSOS - 1, Math.floor(passo));
-    const largura = palco.clientWidth;
-    const espaco = Math.max(largura * 1.05, 620);
-    const andou = p * PASSOS * espaco;
-
-    palavras.forEach((el, i) => {
-        el.classList.toggle('ativa', i === atual);
-        el.classList.toggle('passou', i < atual);
-    });
-    placas.forEach((el, i) => {
-        el.style.transform = `translateX(${largura - el.offsetWidth - 20 + (i + 0.5) * espaco - andou}px)`;
-    });
-
-    let tranco = 0;
-    cargas.forEach((el, i) => {
-        const t = limita((passo - i - 0.08) / 0.34);
-        el.setAttribute('transform', `translate(0 ${-620 * (1 - t * t)})`);
-        el.style.visibility = t > 0 ? 'visible' : 'hidden';
-        const depois = (passo - i - 0.42) / 0.25;
-        if (depois > 0 && depois < 1) tranco = Math.sin(depois * Math.PI * 2) * 9 * (1 - depois);
-    });
-    corda.style.strokeDashoffset = 1 - limita((passo - 4.05) / 0.45);
-    corda.style.visibility = passo > 4.05 ? 'visible' : 'hidden';
-
-    carroceria.setAttribute('transform', `translate(0 ${tranco + Math.sin(andou / 38) * 1.4})`);
-    rodas.forEach((el) => el.setAttribute('transform', `rotate(${andou * 0.9})`));
-    pista.style.setProperty('--anda', `${-(andou % 240)}px`);
-    longe.style.transform = `translateX(${-((andou * 0.12) % (longe.clientWidth / 2))}px)`;
-    perto.style.transform = `translateX(${-((andou * 0.35) % (perto.clientWidth / 2))}px)`;
+// A frase principal acende palavra por palavra durante a leitura
+const frase = document.querySelector('.revela');
+const palavras = frase.textContent.trim().split(/\s+/).map((p) => {
+    const span = document.createElement('span');
+    span.textContent = p;
+    return span;
+});
+frase.replaceChildren(...palavras.flatMap((s) => [s, ' ']));
+let agendado = false;
+function acendeFrase() {
+    agendado = false;
+    const { top, height } = frase.getBoundingClientRect();
+    const lido = (innerHeight * 0.88 - top) / (height + innerHeight * 0.3);
+    palavras.forEach((s, i) => s.classList.toggle('lida', i < lido * palavras.length));
 }
-
-if (semMovimento) {
-    desenha(0.999);
-} else {
-    const alvo = () => limita(-viagem.getBoundingClientRect().top / (viagem.offsetHeight - palco.offsetHeight));
-    let p = alvo();
-    let rodando = false;
-
-    // Persegue a rolagem com um pouco de inércia, como um caminhão pesado
-    function quadro() {
-        const dif = alvo() - p;
-        p += Math.abs(dif) < 0.0004 ? dif : dif * 0.14;
-        desenha(p);
-        const y = scrollY;
-        if (y < innerHeight) caminhaoHero.style.transform = `translateX(${y * 1.1}px)`;
-        rodando = dif !== 0;
-        if (rodando) requestAnimationFrame(quadro);
-    }
-    function acorda() {
-        if (rodando) return;
-        rodando = true;
-        requestAnimationFrame(quadro);
-    }
-    addEventListener('scroll', acorda, { passive: true });
-    addEventListener('resize', acorda);
-    desenha(p);
-}
+addEventListener('scroll', () => {
+    if (agendado) return;
+    agendado = true;
+    requestAnimationFrame(acendeFrase);
+}, { passive: true });
+acendeFrase();

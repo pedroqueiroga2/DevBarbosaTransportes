@@ -19,6 +19,7 @@
     top: 0;
     z-index: 10;
     background: $branco;
+    border-bottom: 1px solid $linha;
 }
 
 .topo-linha {
@@ -35,7 +36,8 @@
 .menu {
     display: flex;
     align-items: center;
-    gap: 36px;
+    gap: 32px;
+    font-size: 1rem;
 
     a {
         padding: 10px 0;
@@ -50,7 +52,7 @@
     }
 
     .menu-telefone {
-        font-weight: 800;
+        font-weight: 700;
         color: $azul;
         white-space: nowrap;
     }
@@ -64,12 +66,12 @@
     font-weight: 700;
     color: $azul;
     background: none;
-    border: 2px solid $azul;
+    border: 1px solid $linha;
     border-radius: 4px;
     cursor: pointer;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
     .topo-linha {
         flex-wrap: wrap;
         padding-block: 12px;

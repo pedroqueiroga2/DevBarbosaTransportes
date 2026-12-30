@@ -38,7 +38,7 @@ Pontos a observar / sugestões rápidas
 - Para ambiente de produção, comprimir CSS/JS e otimizar imagens em `assets/`.
 
 Referências no projeto
-- Google Fonts (Overpass): incluída via CDN em [index.html](c:\DevBarbosaTransportes\index.html)
+- Google Fonts (Manrope): incluída via CDN em [index.html](c:\DevBarbosaTransportes\index.html)
 
 # English version
 
@@ -80,5 +80,5 @@ Notes / quick suggestions
 - For production, minify CSS/JS and optimize images in `assets/`.
 
 References in the project
-- Google Fonts (Overpass): included via CDN in [index.html](c:\DevBarbosaTransportes\index.html)
+- Google Fonts (Manrope): included via CDN in [index.html](c:\DevBarbosaTransportes\index.html)
 

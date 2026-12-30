@@ -1,5 +1,7 @@
 @use "colors" as *;
 
+$curva: cubic-bezier(0.22, 1, 0.36, 1);
+
 .container {
     width: 100%;
     max-width: 1240px;
@@ -14,677 +16,584 @@
     fill: currentColor;
 }
 
-.so-leitor {
-    position: absolute;
-    width: 1px;
-    height: 1px;
+.foto {
     overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    border-radius: 8px;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s $curva;
+    }
 }
 
-$freia: cubic-bezier(0.16, 1, 0.3, 1);
-
-// ------- Botões -------
+// ------- Ações -------
 .botao {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    min-height: 54px;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
     padding: 12px 24px;
-    font-size: 1.1875rem;
-    font-weight: 800;
-    line-height: 1.2;
+    font-weight: 700;
+    line-height: 1.3;
     text-decoration: none;
-    border-radius: 6px;
-    background: $azul;
     color: $branco;
-    transition: background-color 0.15s ease, transform 0.15s ease-out;
+    background: $verde;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s $curva;
 
-    .icone {
-        transition: transform 0.25s $freia;
+    &:hover {
+        background: $verde-escuro;
     }
 
     &:active {
-        transform: scale(0.97);
+        transform: translateY(1px);
     }
 }
 
-.botao-grande {
-    min-height: 68px;
-    padding-inline: 32px;
-    font-size: 1.5rem;
-}
+.link-zap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 700;
+    color: $verde;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
 
-.botao-verde {
-    background: $verde;
-    color: $azul-escuro;
-}
-
-.botao-branco {
-    background: $branco;
-    color: $azul-escuro;
-}
-
-@media (hover: hover) {
-    .botao:hover {
-        background: $azul-escuro;
-
-        .icone {
-            transform: scale(1.2) rotate(-10deg);
-        }
-    }
-
-    .botao-verde:hover {
-        background: $branco;
-    }
-
-    .botao-branco:hover {
-        background: $verde;
-    }
-}
-
-// ------- Asfalto (hero e viagem) -------
-.asfalto {
-    position: absolute;
-    inset: auto 0 0;
-    height: var(--pista);
-    background: $asfalto;
-    overflow: hidden;
-
-    &::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: -240px;
-        top: 62%;
-        height: 8px;
-        background: repeating-linear-gradient(90deg, $branco 0 120px, transparent 120px 240px);
-        transform: translateX(var(--anda, 0));
+    &:hover {
+        color: $verde-escuro;
+        text-decoration-thickness: 2px;
     }
 }
 
 // ------- Hero -------
 .hero {
-    --pista: clamp(110px, 19svh, 180px);
     position: relative;
-    height: calc(100svh - 96px);
-    min-height: 600px;
-    max-height: 980px;
+    display: flex;
+    align-items: center;
+    min-height: min(720px, calc(100svh - 130px));
     overflow: hidden;
-    background: $verde;
-    color: $azul-escuro;
+    background: $marinho;
+    color: $branco;
+}
 
-    .asfalto::after {
-        animation: pista 1.6s $freia;
-    }
+// A foto se dissolve no fundo, sem precisar escurecer o caminhão
+.hero-foto {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 66%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 66%;
+    filter: saturate(0.85) contrast(1.04) brightness(0.92);
+    mask-image: linear-gradient(90deg, transparent, #000 42%);
+    animation: aproxima 2.4s $curva;
 }
 
 .hero-texto {
     position: relative;
-    padding-top: clamp(20px, 4.5svh, 48px);
+    padding-block: 72px 128px;
+    animation: sobe 0.9s $curva;
 
-    h1 {
-        font-size: min(9.6vw, 17svh, 9.5rem);
-        font-weight: 900;
-        line-height: 0.95;
-        letter-spacing: -0.04em;
-
-        span {
-            display: block;
-            white-space: nowrap;
-        }
+    > * {
+        max-width: 560px;
     }
 
-    .puxado {
-        animation: puxado 1.6s $freia backwards;
+    h1 {
+        font-size: clamp(2.25rem, 1.5rem + 2.7vw, 3.75rem);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
     }
 
     p {
-        max-width: 20ch;
-        margin: clamp(16px, 3svh, 32px) 0 clamp(18px, 3svh, 32px);
-        font-size: clamp(1.25rem, 1.7vw, 1.625rem);
-        font-weight: 700;
-        line-height: 1.25;
+        margin: 20px 0 32px;
+        max-width: 480px;
+        font-size: 1.1875rem;
+        color: #d5dee9;
+    }
+
+    .hero-prova {
+        margin: 20px 0 0;
+        font-size: 1rem;
     }
 }
 
-.hero-caminhao {
-    position: absolute;
-    right: max(1vw, calc(50% - 680px));
-    bottom: calc(var(--pista) * 0.22);
-    width: min(56vw, 78svh, 860px);
-    will-change: transform;
-}
-
-.hero-freada {
-    position: relative;
-    transform-origin: 62% 92%;
-    animation: chega 1.6s $freia backwards, freada 1.3s 0.55s ease-in-out;
-
-    img {
-        width: 100%;
-        filter: drop-shadow(0 14px 10px rgba(0, 0, 0, 0.35));
-    }
-}
-
-.farol {
-    position: absolute;
-    width: 22%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle, #fff 0 8%, rgba(255, 246, 190, 0.85) 18%, rgba(255, 240, 150, 0) 68%);
-    opacity: 0;
-    transform: translate(-50%, -50%);
-    animation: farol 0.9s 1.65s ease-out;
-}
-
-.farol-esq {
-    left: 65.5%;
-    top: 58.5%;
-}
-
-.farol-dir {
-    left: 97%;
-    top: 54%;
-    width: 15%;
-}
-
-@keyframes chega {
+@keyframes aproxima {
     from {
-        transform: translateX(-130vw);
+        transform: scale(1.05);
     }
 }
 
-@keyframes puxado {
+@keyframes sobe {
     from {
-        transform: translateX(-110vw);
+        opacity: 0;
+        transform: translateY(20px);
     }
 }
 
-@keyframes freada {
-    0%, 100% { rotate: 0deg; }
-    35% { rotate: 2.4deg; }
-    65% { rotate: -1deg; }
-    85% { rotate: 0.4deg; }
-}
-
-@keyframes farol {
-    0%, 32%, 62%, 100% { opacity: 0; }
-    12%, 46% { opacity: 1; }
-}
-
-@keyframes pista {
-    from { transform: translateX(0); }
-    to { transform: translateX(-240px); }
-}
-
-// Faixa refletiva, igual à da lateral da carroceria
-.faixa {
+// ------- Pedido de orçamento -------
+.pedido {
     position: relative;
-    z-index: 1;
-    height: 20px;
-    overflow: hidden;
-    background: $prata;
-
-    &::before {
-        content: '';
-        position: absolute;
-        inset: 0 -120px 0 -120px;
-        background: repeating-linear-gradient(90deg, $vermelho 0 72px, $prata 72px 120px);
-        animation: faixa 2.4s linear infinite;
-    }
-}
-
-@keyframes faixa {
-    to {
-        transform: translateX(120px);
-    }
-}
-
-// ------- Viagem: a rolagem dirige o caminhão -------
-.viagem {
-    height: 480vh;
-    background: $azul;
-}
-
-.palco {
-    --pista: clamp(110px, 18svh, 170px);
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
-    overflow: hidden;
-    color: $branco;
-}
-
-.palavras {
-    position: absolute;
-    inset: calc(80px + 3.5svh) 0 auto;
     display: grid;
-    font-size: min(9.8vw, 17svh, 9.75rem);
-    white-space: nowrap;
-    font-weight: 900;
-    line-height: 0.92;
-    letter-spacing: -0.04em;
-}
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 16px;
+    margin-top: -72px;
+    padding: 24px 28px;
+    background: $branco;
+    border-radius: 12px;
+    box-shadow: 0 18px 44px -12px rgba(11, 28, 51, 0.28);
+    scroll-margin-top: 104px;
 
-.leva {
-    grid-area: 1 / 1;
-}
-
-.palavra {
-    grid-area: 2 / 1;
-    color: $verde;
-    clip-path: inset(-10% 0 110% 0);
-    transform: translateY(40%);
-    transition: clip-path 0.45s $freia, transform 0.45s $freia;
-
-    &.ativa {
-        clip-path: inset(-10% 0 -20% 0);
-        transform: none;
-    }
-
-    &.passou {
-        clip-path: inset(110% 0 -20% 0);
-        transform: translateY(-40%);
+    h2 {
+        grid-column: 1 / -1;
+        font-size: 1.25rem;
+        letter-spacing: -0.01em;
     }
 }
 
-.morros {
-    position: absolute;
-    left: 0;
-    bottom: calc(var(--pista) - 1px);
-    width: 200%;
-    min-width: 2400px;
-    will-change: transform;
-}
-
-.morros-longe {
-    height: 34svh;
-    fill: #0a438c;
-}
-
-.morros-perto {
-    height: 19svh;
-    fill: $azul-escuro;
-}
-
-// Placa de estrada
-.placa {
-    position: absolute;
-    left: 0;
-    bottom: calc(var(--pista) + clamp(110px, 17svh, 170px));
-    padding: 14px 22px 10px;
-    font-size: clamp(1.25rem, 2.2vw, 2rem);
-    font-weight: 800;
-    line-height: 1.2;
-    white-space: nowrap;
-    background: $verde-placa;
-    border: 3px solid $branco;
-    outline: 5px solid $verde-placa;
-    border-radius: 8px;
-    will-change: transform;
-
-    &::before,
-    &::after {
-        content: '';
-        position: absolute;
-        top: calc(100% + 8px);
-        width: 8px;
-        height: 24svh;
-        background: #8a99ab;
+.campo {
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.9375rem;
+        font-weight: 600;
     }
 
-    &::before {
-        left: 18%;
-    }
+    input {
+        width: 100%;
+        min-height: 56px;
+        padding: 0 16px;
+        color: $texto;
+        background: $branco;
+        border: 1px solid #8391a2;
+        border-radius: 8px;
 
-    &::after {
-        right: 18%;
+        &::placeholder {
+            color: #667486;
+        }
+
+        &:focus {
+            outline: 2px solid $azul;
+            outline-offset: 0;
+            border-color: $azul;
+        }
     }
 }
 
-.caminhao-svg {
-    position: absolute;
-    left: 50%;
-    bottom: calc(var(--pista) * 0.36);
-    width: min(94vw, 92svh, 900px);
-    transform: translateX(-50%);
-    overflow: visible;
-}
-
-.corda {
-    stroke-dasharray: 1;
+.pedido-nota {
+    grid-column: 1 / -1;
+    font-size: 0.9375rem;
+    color: $texto-suave;
 }
 
 // ------- Serviços -------
 .servicos {
+    padding-block: 104px 96px;
+}
+
+.titulo {
+    max-width: 640px;
+    margin-bottom: 44px;
+
+    p {
+        margin-top: 16px;
+        color: $texto-suave;
+    }
+}
+
+.servicos-grade {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 32px;
 }
 
 .servico {
-    position: relative;
-    overflow: hidden;
-
-    h3 {
-        font-size: clamp(2.5rem, 5vw, 4.5rem);
-        font-weight: 900;
-        line-height: 0.98;
-        letter-spacing: -0.035em;
-    }
-
-    p {
-        max-width: 28ch;
-        margin: 18px 0 28px;
-        font-size: 1.3125rem;
-        font-weight: 600;
-        line-height: 1.35;
-    }
-}
-
-.servico-strada {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    min-height: min(820px, 92vh);
-    background: $vermelho;
-    color: $branco;
-
-    h3 {
-        max-width: 5ch;
-        font-size: clamp(3.75rem, 11vw, 10rem);
-    }
-
-    // a foto é cortada na direita e embaixo, então encosta nas duas bordas
-    img {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        width: auto;
-        height: 94%;
-        max-width: 58vw;
-        object-fit: contain;
-        object-position: 100% 100%;
-    }
-}
-
-.servico-caminhao {
-    display: grid;
-    align-items: end;
-    min-height: 680px;
-    color: $branco;
-
-    img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: 50% 60%;
-        transition: transform 0.8s $freia;
-    }
-
-    > div {
-        position: relative;
-        margin: 0;
-        padding: 32px clamp(24px, 4vw, 56px) 36px;
-        background: $azul;
-    }
-
-    p {
-        margin: 12px 0 22px;
-    }
-
-    .botao {
-        background: $verde;
-        color: $azul-escuro;
-    }
-}
-
-.servico-bombonas {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 56px clamp(24px, 4vw, 56px) 0;
-    background: $claro;
-
-    img {
-        width: min(100%, 380px);
-        margin-inline: auto;
-    }
-}
-
-@media (hover: hover) {
-    .servico-caminhao:hover img {
-        transform: scale(1.05);
-    }
-
-    .servico-caminhao .botao:hover {
-        background: $branco;
-    }
-}
-
-// Entradas: só escondem quando há JavaScript para mostrar depois
-.js {
-    .entra-direita {
-        transform: translateX(105%);
-        transition: transform 1.2s $freia;
-    }
-
-    .cai {
-        transform: translateY(-160%);
-    }
-
-    .sobe {
-        transform: translateY(115%);
-        transition: transform 0.9s $freia;
-    }
-
-    .visto {
-        transform: none;
-
-        &.cai {
-            animation: cai 0.9s linear;
-        }
-    }
-}
-
-@keyframes cai {
-    0% { transform: translateY(-160%); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
-    45% { transform: none; animation-timing-function: ease-out; }
-    64% { transform: translateY(-9%); animation-timing-function: ease-in; }
-    82% { transform: none; animation-timing-function: ease-out; }
-    91% { transform: translateY(-2%); animation-timing-function: ease-in; }
-    100% { transform: none; }
-}
-
-// ------- Sobre -------
-.sobre {
-    padding-block: clamp(72px, 11vw, 144px);
-    background: $branco;
-
-    h2 {
-        font-size: clamp(3rem, 9vw, 8rem);
-        font-weight: 900;
-        line-height: 0.95;
-        letter-spacing: -0.04em;
-        color: $azul;
+    .foto {
+        aspect-ratio: 4 / 3;
+        margin-bottom: 24px;
     }
 
     p {
         max-width: 46ch;
-        margin-top: 32px;
-        font-size: clamp(1.25rem, 1.9vw, 1.625rem);
-        line-height: 1.45;
+        margin: 8px 0 12px;
+        color: $texto-suave;
+    }
+}
+
+@media (hover: hover) {
+    .servico:hover .foto img {
+        transform: scale(1.03);
+    }
+}
+
+.bombonas {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 28px;
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid $linha;
+
+    img {
+        width: 120px;
+        border-radius: 8px;
+    }
+
+    p {
+        margin-top: 4px;
+        color: $texto-suave;
+    }
+}
+
+// ------- Como funciona -------
+.passos {
+    padding-block: 88px;
+    background: $claro;
+
+    ol {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 40px;
+        margin-top: 44px;
+        list-style: none;
+        counter-reset: passo;
+    }
+
+    li {
+        counter-increment: passo;
+
+        &::before {
+            content: counter(passo);
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: $branco;
+            background: $azul;
+            border-radius: 50%;
+        }
+    }
+
+    p {
+        max-width: 36ch;
+        margin-top: 8px;
+        color: $texto-suave;
+    }
+}
+
+// ------- Sobre -------
+.sobre {
+    padding-block: 112px;
+    background: $marinho;
+    color: $branco;
+
+    h2 {
+        max-width: 22em;
+        font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3rem);
+        line-height: 1.22;
+    }
+}
+
+.sobre-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 40px 32px;
+    margin-top: 72px;
+
+    figure:first-child .foto {
+        aspect-ratio: 774 / 348;
+    }
+
+    figure:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        display: flex;
+        flex-direction: column;
+
+        .foto {
+            flex: 1;
+            min-height: 460px;
+            position: relative;
+
+            img {
+                position: absolute;
+                inset: 0;
+            }
+        }
+    }
+
+    figcaption {
+        margin-top: 12px;
+        font-size: 0.9375rem;
+        color: #b9c6d6;
+    }
+}
+
+.sobre-texto {
+    max-width: 60ch;
+
+    p {
+        margin-top: 12px;
+        color: #d5dee9;
+    }
+}
+
+.revela span {
+    opacity: 0.28;
+    transition: opacity 0.6s $curva;
+
+    &.lida {
+        opacity: 1;
+    }
+}
+
+// ------- Dúvidas -------
+.duvidas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    gap: 32px 64px;
+    padding-block: 104px;
+
+    details {
+        border-bottom: 1px solid $linha;
+    }
+
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 22px 0;
+        font-size: 1.125rem;
+        font-weight: 700;
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::after {
+            content: '';
+            flex-shrink: 0;
+            width: 9px;
+            height: 9px;
+            margin-right: 4px;
+            border: solid $azul;
+            border-width: 0 2px 2px 0;
+            transform: translateY(-3px) rotate(45deg);
+            transition: transform 0.3s $curva;
+        }
+
+        &:hover {
+            color: $azul;
+        }
+    }
+
+    details[open] summary::after {
+        transform: translateY(2px) rotate(225deg);
+    }
+
+    details:first-child summary {
+        padding-top: 6px;
+    }
+
+    details p {
+        max-width: 62ch;
+        padding-bottom: 24px;
+        color: $texto-suave;
     }
 }
 
 // ------- Contato -------
 .contato {
+    padding-block: 80px;
     background: $azul;
     color: $branco;
-    overflow: hidden;
 }
 
 .contato-grade {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 40px;
-    padding-block: 80px 56px;
+    gap: 40px 64px;
+
+    h2 {
+        max-width: 17em;
+    }
+
+    p {
+        margin-top: 14px;
+        color: #d3e0f0;
+    }
+
+    .botao {
+        color: $azul;
+        background: $branco;
+
+        &:hover {
+            background: #e3ebf5;
+        }
+    }
+}
+
+.contato-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
 }
 
 .contato-telefone {
-    display: block;
-    width: fit-content;
-    margin: 14px 0 32px;
-    font-size: clamp(2.375rem, 6.6vw, 5.5rem);
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    white-space: nowrap;
-    color: $verde;
-    text-decoration: none;
+    padding: 8px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+}
 
-    &:hover {
-        color: $branco;
+// Entrada discreta das seções; sem JavaScript, tudo já aparece
+.js .surge {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s $curva, transform 0.7s $curva;
+
+    &.visto {
+        opacity: 1;
+        transform: none;
     }
 }
 
-@media (max-width: 1180px) {
-    .contato-telefone {
-        font-size: clamp(2.375rem, 6vw, 3.75rem);
-    }
-
-    .contato-grade img {
-        width: 320px;
-    }
-}
-
-@media (max-width: 768px) {
+@media (max-width: 960px) {
     .hero {
-        display: flex;
-        flex-direction: column;
-        height: auto;
-        min-height: calc(100svh - 72px);
-        max-height: none;
+        display: block;
+        min-height: 0;
+    }
+
+    .hero-foto {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 38svh;
+        min-height: 230px;
+        object-position: 50% 62%;
+        mask-image: linear-gradient(#000 62%, transparent);
     }
 
     .hero-texto {
-        h1 {
-            font-size: min(17vw, 10.5svh);
-        }
-
-        h1 span {
-            white-space: normal;
-        }
-
-        // quebra em "A Barbosa / leva."
-        h1 span:first-child {
-            max-width: 4.5em;
-        }
-
-        .puxado {
-            max-width: 5.6em;
-        }
+        padding-block: 8px 80px;
 
         p {
-            max-width: 26ch;
+            margin: 14px 0 24px;
+            font-size: 1.0625rem;
         }
     }
 
-    .hero-caminhao {
-        // no fluxo: nunca cobre o botão, por menor que seja a tela
-        position: relative;
-        right: auto;
-        bottom: auto;
-        align-self: center;
-        width: min(98vw, 520px);
-        margin-top: auto;
-        padding-block: 20px calc(var(--pista) * 0.22);
-    }
-
-    .botao-grande {
-        min-height: 60px;
-        padding-inline: 26px;
-        font-size: 1.3125rem;
-    }
-
-    .faixa {
-        height: 14px;
-    }
-
-    .viagem {
-        height: 420vh;
-    }
-
-    .palavras {
-        inset-block-start: 100px;
-        font-size: min(19vw, 13svh);
-        white-space: normal;
-    }
-
-    .caminhao-svg {
-        width: 96vw;
-        bottom: calc(var(--pista) * 0.5);
-    }
-
-    .placa {
-        bottom: calc(var(--pista) + 120px);
-    }
-
-    .servicos {
+    .pedido {
         grid-template-columns: minmax(0, 1fr);
+        margin-top: -40px;
     }
 
-    .servico-strada {
-        display: block;
-        min-height: 0;
-        padding-top: 56px;
+    .sobre-grade {
+        grid-template-columns: minmax(0, 1fr);
 
-        img {
-            position: static;
-            width: 100%;
-            height: auto;
-            max-width: none;
-            margin-top: 28px;
-            padding-left: 24px;
+        figure:nth-child(2) {
+            grid-column: auto;
+            grid-row: auto;
         }
     }
 
-    .servico-caminhao {
-        min-height: 640px;
-
-        img {
-            height: 66%;
-        }
-    }
-
+    .duvidas,
     .contato-grade {
         grid-template-columns: minmax(0, 1fr);
-        padding-block: 64px 0;
+    }
+
+    .contato-acoes {
+        align-items: flex-start;
     }
 
     .contato-telefone {
-        font-size: min(11vw, 3.75rem);
+        padding-inline: 0;
+    }
+}
+
+@media (max-width: 680px) {
+    .hero-texto .botao {
+        width: 100%;
+    }
+
+    .pedido {
+        padding: 24px 20px;
+    }
+
+    .servicos {
+        padding-block: 72px;
+    }
+
+    .servicos-grade,
+    .passos ol {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .passos li {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        column-gap: 16px;
+
+        &::before {
+            grid-row: span 2;
+        }
+    }
+
+    .bombonas {
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: 12px 20px;
+
+        img {
+            width: 96px;
+        }
+
+        .link-zap {
+            grid-column: 2;
+        }
+    }
+
+    .passos,
+    .sobre,
+    .duvidas,
+    .contato {
+        padding-block: 72px;
+    }
+
+    .sobre-grade {
+        margin-top: 48px;
+    }
+
+    .contato .botao {
+        width: 100%;
+    }
+
+    .contato-acoes {
+        align-items: stretch;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .viagem {
-        height: auto;
-    }
-
-    .palco {
-        position: relative;
-    }
-
-    .js .entra-direita,
-    .js .cai,
-    .js .sobe {
+    .js .surge {
+        opacity: 1;
         transform: none;
+    }
+
+    .revela span {
+        opacity: 1;
     }
 }

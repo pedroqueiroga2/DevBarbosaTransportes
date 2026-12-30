@@ -2,13 +2,12 @@
 
 # Barbosa Transportes — Landing Page
 
-Projeto de landing page simples para a empresa Barbosa Transportes, construída com HTML, SCSS/CSS e JavaScript. O site é responsivo, usa animações AOS e integrações com WhatsApp e redes sociais.
+Projeto de landing page simples para a empresa Barbosa Transportes, construída com HTML, SCSS/CSS e JavaScript. O site é responsivo e tem integrações com WhatsApp e redes sociais.
 
 Principais recursos
 - Estrutura: header com logo, links e ícones; hero (call-to-action); seções About e Services; footer com redes sociais e botão flutuante do WhatsApp.
-- Responsividade: menu móvel com toggle (☰ / ✖) e layout adaptado por media queries.
+- Responsividade: menu móvel com botão Menu / Fechar e layout adaptado por media queries.
 - Estilização: SCSS modular (partials) compilado para style.css.
-- Animações: AOS (Animate On Scroll).
 - Integração: links diretos para WhatsApp, Instagram e Facebook; botões de contato para orçamento.
 
 Arquivos importantes
@@ -39,20 +38,18 @@ Pontos a observar / sugestões rápidas
 - Para ambiente de produção, comprimir CSS/JS e otimizar imagens em `assets/`.
 
 Referências no projeto
-- AOS: incluído via CDN em [index.html](c:\DevBarbosaTransportes\index.html)
-- Font Awesome e Google Fonts: incluídos via CDN em [index.html](c:\DevBarbosaTransportes\index.html)
+- Google Fonts (Overpass): incluída via CDN em [index.html](c:\DevBarbosaTransportes\index.html)
 
 # English version
 
 # Barbosa Transportes — Landing Page
 
-Simple landing page project for Barbosa Transportes, built with HTML, SCSS/CSS and JavaScript. The site is responsive, uses AOS animations and includes WhatsApp and social media links.
+Simple landing page project for Barbosa Transportes, built with HTML, SCSS/CSS and JavaScript. The site is responsive and includes WhatsApp and social media links.
 
 Main features
 - Structure: header with logo, links and icons; hero (call-to-action); About and Services sections; footer with social links and a floating WhatsApp button.
-- Responsiveness: mobile menu toggle (☰ / ✖) and layout adapted with media queries.
+- Responsiveness: mobile menu with a Menu / Fechar button and layout adapted with media queries.
 - Styling: modular SCSS (partials) compiled to style.css.
-- Animations: AOS (Animate On Scroll).
 - Integrations: direct links to WhatsApp, Instagram and Facebook; contact buttons for quotes.
 
 Important files
@@ -83,6 +80,5 @@ Notes / quick suggestions
 - For production, minify CSS/JS and optimize images in `assets/`.
 
 References in the project
-- AOS: included via CDN in [index.html](c:\DevBarbosaTransportes\index.html)
-- Font Awesome and Google Fonts: included via CDN in [index.html](c:\DevBarbosaTransportes\index.html)
+- Google Fonts (Overpass): included via CDN in [index.html](c:\DevBarbosaTransportes\index.html)
 

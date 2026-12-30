@@ -1,330 +1,333 @@
+@use "colors" as *;
+
 .container {
-    max-width: 1440px;
-    margin: 0 auto;
-
-}
-
-
-
-//background
-.bg-home {
-    position: relative;
-    padding: 0 50px;
-    z-index: 1;
-    overflow: hidden;
-}
-
-
-.bg-home::before {
-    content: '';
-    display: block;
-    position: absolute;
-    background-image: linear-gradient(to bottom,
-            rgba(65, 65, 65, 0.658),
-            $AzulB ),
-        url('/assets/Banner.png');
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-   
-    left: 0;
-    top: 0;
     width: 100%;
-    height: 100%;
-
-  
-
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 24px;
 }
 
+.icone {
+    width: 1.25em;
+    height: 1.25em;
+    flex-shrink: 0;
+    fill: currentColor;
+}
 
-//------- Hero -------
-.hero {
-    color: $branco;
-    min-height: 80vh;
-    max-width: 1000px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+// ------- Botões -------
+.botao {
+    display: inline-flex;
     align-items: center;
-    padding: 14px;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.15s ease-out;
 
-
-
-   h1, p {
-        width: 100%;
-        max-width: 400px; 
-        margin: 0 auto;   
-        text-align: center; 
+    &:active {
+        transform: translateY(1px);
     }
+}
+
+.botao-verde {
+    min-height: 56px;
+    padding-inline: 26px;
+    font-size: 1.25rem;
+    background: $verde;
+    color: $azul-escuro;
+
+    &:hover {
+        background: $branco;
+    }
+}
+
+.botao-azul {
+    background: $azul;
+    color: $branco;
+
+    &:hover {
+        background: $azul-escuro;
+    }
+}
+
+// ------- Hero -------
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    min-height: min(720px, calc(100svh - 96px));
+    background: $azul;
+    color: $branco;
+}
+
+.hero-texto {
+    align-self: center;
+    // alinha com a borda esquerda do .container (1240px)
+    padding: 56px 40px 56px max(24px, calc(110% - 596px));
 
     h1 {
-        line-height: 150%;
-       
-        padding: 0;
-        font-weight: 600;
-        font-size: 2rem;
+        font-size: clamp(2.5rem, 1.3rem + 3.3vw, 4.25rem);
+        font-weight: 900;
+        line-height: 1.04;
     }
 
     p {
-    
-        margin-top: 20px;
-        font-size: 0.8rem;
-        font-weight: 300;
+        max-width: 26ch;
+        margin: 24px 0 36px;
+        font-size: 1.375rem;
+        line-height: 1.4;
     }
 }
 
-.button-contact {
-
-    padding: 14px 35px;
-    margin-top: 45px;
-    font-size: 1.3rem;
-
-    color: $branco;
-
-    background-color: $AzulB;
-
-    border: 1px solid $verdeB;
-    border-radius: 5px;
+.hero-foto {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: 50% 68%;
 }
 
-.button-contact:hover {
-    background-color: $verdeB;
-    color: $AzulB;
-    transition: 0.3s;
-    border: 2px solid $AzulB;
+// Faixa refletiva, igual à da lateral da carroceria
+.faixa {
+    height: 16px;
+    background: repeating-linear-gradient(90deg, $vermelho 0 72px, $prata 72px 120px);
+    animation: faixa 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media screen and (max-width:768px) {
-
-    .hero {
-
-
-        min-height: 70vh;
-
-
-
-
-        h1 {
-            
-            font-size: 1rem;
-        }
-
-        p {
-           
-            font-size: 0.625rem;
-        }
-
+@keyframes faixa {
+    from {
+        clip-path: inset(0 100% 0 0);
     }
 
-    .button-contact {
-        margin-top: 35px;
-        padding: 10px 30px;
-        font-size: 10px;
+    to {
+        clip-path: inset(0);
     }
-
-
-
 }
 
-
-.about {
-    background-color: $AzulB;
-    color: $branco;
-}
-
-.about-content {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 34px 14px 64px 14px;
-    max-width: 1500px;
-    flex: 1;
-    gap: 100px;
-
-    img {
-        max-width: 100%;
-    }
-
-}
-
-.about-content div {
-    display: flex;
-    justify-content: center;
-
-    flex: 1;
-}
-
-.about-description {
-    flex-direction: column;
+// ------- Serviços -------
+.servicos {
+    padding-block: 88px 104px;
 
     h2 {
-        font-weight: 600;
-        font-size: 2rem;
-        margin-bottom: 50px;
-        text-align: left;
-    }
-
-    p {
-        text-align: left;
-        font-weight: 300;
-        font-size: 1rem;
-        width: 100%;
+        margin-bottom: 36px;
     }
 }
 
-@media screen and (max-width:768px) {
-    .about-content {
-        gap: 0;
-        flex-direction: column;
+.servicos-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px 56px;
+
+    > :last-child {
+        align-self: end;
+    }
+}
+
+.servico {
+    display: grid;
+    grid-template-columns: clamp(200px, 21vw, 300px) minmax(0, 1fr);
+    align-self: start;
+    align-items: center;
+    gap: 28px;
+
+    img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+
+    p {
+        margin: 10px 0 20px;
+        color: $texto-suave;
+    }
+}
+
+.servico-destaque {
+    grid-row: span 2;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+
+    img {
+        aspect-ratio: 10 / 9;
+        object-position: 50% 50%;
+    }
+
+    h3 {
+        font-size: 2rem;
+    }
+}
+
+// ------- Sobre -------
+.sobre {
+    padding-block: 88px;
+    background: $claro;
+}
+
+.sobre-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 48px 96px;
+}
+
+.sobre-texto {
+    max-width: 58ch;
+
+    h2 {
+        margin-bottom: 24px;
+    }
+
+    p + p {
+        margin-top: 16px;
+    }
+
+    p:first-of-type {
+        font-size: 1.5rem;
+        line-height: 1.35;
+        font-weight: 600;
+    }
+}
+
+// Placa de estrada
+.placa {
+    width: 400px;
+    max-width: 100%;
+    padding: 28px 32px 24px;
+    background: $verde-placa;
+    color: $branco;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 6px $verde-placa, inset 0 0 0 9px $branco;
+    font-weight: 700;
+
+    h3 {
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        font-size: 2.125rem;
+        border-bottom: 3px solid $branco;
+    }
+
+    li {
+        font-size: 1.5rem;
+        line-height: 1.45;
+    }
+
+    p {
+        margin-top: 6px;
+        font-size: 1.125rem;
+    }
+}
+
+// ------- Contato -------
+.contato {
+    background: $azul;
+    color: $branco;
+}
+
+.contato-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 40px;
+    padding-block: 72px;
+}
+
+.contato-telefone {
+    display: block;
+    width: fit-content;
+    margin: 12px 0 28px;
+    font-size: clamp(2.375rem, 6.6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    text-decoration: none;
+
+    &:hover {
+        color: $verde;
+    }
+}
+
+@media (max-width: 1180px) {
+    .servicos-grade {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .servico-destaque {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 28px;
 
         img {
-            display: none;
+            aspect-ratio: 1;
         }
     }
 
-    .about-description {
-        h2 {
-            font-size: 0.89rem;
-            margin-bottom: 20px;
-        }
+    .contato-telefone {
+        font-size: clamp(2.375rem, 6vw, 3.75rem);
+    }
+
+    .contato-grade img {
+        width: 320px;
+    }
+
+    .sobre-grade {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    .hero-texto {
+        padding: 36px 24px 40px;
 
         p {
-            padding: 10px;
-            max-width: 400px;
-            font-size: 0.7rem;
+            margin: 16px 0 28px;
+            font-size: 1.25rem;
         }
     }
 
-
-}
-
-.services {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0 40px;
-
-    padding-top: 24px;
-    padding-bottom: 100px;
-
-    min-height: 500px;
-
-    background-color: $branco;
-    overflow: hidden;
-}
-
-.services-texts {
-    max-width: 900px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    gap: 24px;
-
-    h2 {
-        font-size: 2rem;
-        font-weight: 600;
+    .hero-foto {
+        height: auto;
+        aspect-ratio: 1;
     }
 
-    p {
-        font-size: 0.9rem;
-        font-weight: 400;
+    .faixa {
+        height: 12px;
+        background: repeating-linear-gradient(90deg, $vermelho 0 48px, $prata 48px 80px);
+    }
+
+    .servicos,
+    .sobre {
+        padding-block: 60px;
+    }
+
+    .sobre-grade,
+    .contato-grade {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contato-grade {
+        padding-block: 56px 40px;
+    }
+
+    .contato-telefone {
+        font-size: min(11vw, 3.75rem);
     }
 }
 
-.freights {
-    margin-top: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    max-width: 1000px;
-    gap: 24px;
-
-}
-
-.freight {
-
-    border-radius: 5px;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 -1px 17px -4px rgba(0, 0, 0, 0.304);
-    overflow: hidden;
-    flex: 1;
-
-    img {
-        width: 100%;
-        max-width: 354px;
-        transition: transform 0.3s;
-
-    }
-}
-
-.freight a {
-    color: $branco;
-}
-
-.freight img:hover {
-    transform: scale(1.2);
-    z-index: 1;
-}
-
-.freights-info {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    padding: 14px;
-    background-color: white;
-    z-index: 99;
-    height: 65px;
-}
-
-.freights-info strong {
-    font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-}
-
-.freights-info button {
-    background-color: $vermelho;
-
-    padding: 6px;
-    border-radius: 4px;
-    border: none;
-}
-
-.freights-info button:hover {
-    background-color: rgba(255, 0, 0, 0.178);
-    color: $preto;
-}
-
-@media screen and (max-width:768px) {
-    .services {
-        min-height: 1300px;
-
-        padding: 50px 0px;
+@media (max-width: 520px) {
+    .servico,
+    .servico-destaque {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
     }
 
-    .services-texts {
-        h2 {
-            font-size: 20px;
-        }
-
-        p {
-            width: 100%;
-            font-size: 10px;
-        }
+    .servico-destaque h3 {
+        font-size: 1.625rem;
     }
-
-    .freights {
-        flex-direction: column;
-    }
-
-    .freight {
-        width: 100%;
-
-    }
-
 }

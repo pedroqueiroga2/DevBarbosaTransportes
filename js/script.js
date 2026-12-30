@@ -1,43 +1,32 @@
-AOS.init();
+const botao = document.querySelector('.menu-botao');
+const menu = document.getElementById('menu');
 
-function toggleMenu() {
-
-    document.getElementById("mobileMenu").classList.toggle("show");
-    const iconChar = document.getElementById('icon-char')
-    const menuIconContainer = document.querySelector('.menu-icon');
-
-    if (iconChar.innerHTML.trim() == '☰') {
-        iconChar.innerHTML = '✖';
-        menuIconContainer.classList.add('menu-opened');
-    }
-    else {
-        iconChar.innerHTML = '☰';
-        menuIconContainer.classList.remove('menu-opened');
-    }
-
+function abrirMenu(aberto) {
+    menu.classList.toggle('aberto', aberto);
+    botao.setAttribute('aria-expanded', aberto);
+    botao.textContent = aberto ? 'Fechar' : 'Menu';
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.mobile-menu a[href^="#"]').forEach(link => {
-        link.addEventListener('click', function (e) {
-            e.preventDefault();
-            const id = this.getAttribute('href').slice(1);
-            const target = document.getElementById(id);
-            if (target) {
-                if(window.innerWidth <= 768) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-               
-                
-            }
-
-
-            const mobileMenu = document.getElementById("mobileMenu");
-            if (mobileMenu) mobileMenu.classList.remove("show");
-            const iconChar = document.getElementById('icon-char');
-            if (iconChar) iconChar.innerHTML = '☰';
-            const menuIconContainer = document.querySelector('.menu-icon');
-            if (menuIconContainer) menuIconContainer.classList.remove('menu-opened');
-        });
-      });
+botao.addEventListener('click', () => {
+    abrirMenu(botao.getAttribute('aria-expanded') !== 'true');
 });
+
+menu.addEventListener('click', (e) => {
+    if (e.target.closest('a')) abrirMenu(false);
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('aberto')) {
+        abrirMenu(false);
+        botao.focus();
+    }
+});
+
+// O botão flutuante some quando já existe um botão de WhatsApp grande na tela
+const flutuante = document.querySelector('.btn-whatsapp');
+const visiveis = new Set();
+const observador = new IntersectionObserver((itens) => {
+    itens.forEach((i) => (i.isIntersecting ? visiveis.add(i.target) : visiveis.delete(i.target)));
+    flutuante.classList.toggle('escondido', visiveis.size > 0);
+});
+document.querySelectorAll('.botao').forEach((b) => observador.observe(b));

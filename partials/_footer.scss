@@ -1,113 +1,61 @@
-footer
-{
-    margin: 0;
-    padding: 0;
-}
-.footer
-{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: $AzulB;
-    gap: 30px;
-    padding: 14px;
-    overflow: hidden;
-}
-.footer-icons
-{
-    display: flex;
-    gap: 10px;
-    cursor: pointer;
-    width: 100px;
-    margin-left: 30px;
-}
-.footer-icons i
-{
-    color: $verdeB;
-    
-}
-.footer-icons i:hover
-{
+@use "colors" as *;
+
+.rodape {
+    background: $azul-escuro;
     color: $branco;
+    font-size: 1rem;
 }
-.footer-logo
-{
-    width: 300px;
-    height: 250px;
+
+.rodape-linha {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    overflow: hidden;
-    img
-    {
-        width: 100%;
-
-    }
-}
-.footer p
-{
-
-    color: $branco;
-    font-size: 0.9rem;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding-block: 24px;
 }
 
-@media  screen and (max-width:768px)
-{
-    .footer p
-    {
-        font-size: 10px;
+.rodape-redes {
+    display: flex;
+    gap: 28px;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            color: $verde;
+        }
     }
-    
 }
 
 // -------- botão whatsapp ---------
-.btn-whatsapp 
-{
+.btn-whatsapp {
     position: fixed;
-    bottom: 14px;
-    right: 24px;
-    z-index: 99;
-    img
-    {
-         max-width: 54px;
-         transition: transform 0.3s;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    font-size: 1.5rem;
+    color: $azul-escuro;
+    background: $verde;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.2s, visibility 0.2s, background-color 0.15s;
+
+    &:hover {
+        background: $branco;
     }
-    
 
-    img:hover
-    {
-        
-        transform: scale(1.1);
+    &.escondido {
+        opacity: 0;
+        visibility: hidden;
     }
-}
-.btn-whatsapp .tooltip-text
-{
-    visibility: hidden;
-    position: absolute;
-    width: 120px;
-    top: 8px;
-    left: -130px;
-    background-color: rgba(0, 0, 0, 0.406);
-    color: $branco;
-    border-radius: 5px;
-    text-align: center;
-    
-    opacity: 0;
-
-    transition: opacity 0.3s;
-    
-}
-
-.btn-whatsapp:hover .tooltip-text
-{
-    visibility: visible;
-    opacity: 1;
-}
-
-@media screen and (max-width: 768px) {
-    .btn-whatsapp 
-    {
-        max-width: 64px;
-    }
-    
 }
